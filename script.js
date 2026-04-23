@@ -32,6 +32,37 @@ themeToggle.addEventListener('click', () => {
 });
 
 
+// --- LÓGICA DE MENÚ MÓVIL ---
+const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+const navLinksItems = document.querySelectorAll('.nav-links a');
+
+if (mobileMenuToggle && navLinks) {
+    mobileMenuToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+        document.body.classList.toggle('menu-open');
+        const icon = mobileMenuToggle.querySelector('i');
+        if (navLinks.classList.contains('active')) {
+            icon.setAttribute('data-lucide', 'x');
+        } else {
+            icon.setAttribute('data-lucide', 'menu');
+        }
+        lucide.createIcons();
+    });
+
+    // Cerrar menú al hacer click en un link
+    navLinksItems.forEach(item => {
+        item.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            document.body.classList.remove('menu-open');
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.setAttribute('data-lucide', 'menu');
+            lucide.createIcons();
+        });
+    });
+}
+
+
 // --- CURSOR PERSONALIZADO ---
 const cursor = document.querySelector('.custom-cursor');
 const follower = document.querySelector('.custom-cursor-follower');
