@@ -35,7 +35,9 @@
                     <i data-lucide="moon" class="dark-icon"></i>
                     <i data-lucide="sun" class="light-icon"></i>
                 </button>
-                <button class="cta-button primary mini hide-mobile">Contactame</button>
+
+                <a href="#contact" class="cta-button primary mini hide-mobile">Contactame</a>
+
                 <button id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Menu">
                     <i data-lucide="menu"></i>
                 </button>
@@ -149,7 +151,7 @@
                         <img src="media/inventory.png" alt="Sistema de Inventario">
                         <div class="project-overlay">
                             <div class="project-buttons">
-                                <a href="https://github.com/tu-usuario/inventario" target="_blank"
+                                <a href="https://github.com/JonathanArtigaDimas/InventarioAD" target="_blank"
                                     class="btn-github-large">
                                     Ver Código en GitHub
                                 </a>
@@ -157,9 +159,9 @@
                         </div>
                     </div>
                     <div class="project-info">
-                        <span class="project-tag">C# • DESKTOP</span>
+                        <span class="project-tag">React • NODEJS • MYSQL • DESKTOP • Tailwind CSS</span>
                         <h3>Sistema de Inventario</h3>
-                        <p>Desarrollo de una solución completa en C# para el control de stock y gestión de recursos
+                        <p>Desarrollo de una solución completa en React para el control de stock y gestión de recursos
                             internos.</p>
                     </div>
                 </article>
@@ -206,6 +208,27 @@
                 </article>
 
 
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="media/imageRemindMe.jpeg" alt="App de recordatorio">
+                        <div class="project-overlay">
+                            <div class="project-buttons">
+                                <a href="https://github.com/JonathanArtigaDimas/RemindMeX" target="_blank"
+                                    class="btn-github-large">
+                                    Ver Código en GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-tag">Kotlin</span>
+                        <h3>RemindMe</h3>
+                        <p>App nativa de Android que unifica la productividad personal y la colaboración en
+                            equipo en tiempo real.</p>
+                    </div>
+                </article>
+
+
             </div>
         </section>
 
@@ -218,13 +241,14 @@
                         soluciones digitales eficientes. Hablemos sobre cómo puedo aportar valor a tu equipo.</p>
 
                     <div class="contact-methods">
-                        <div class="method-item">
+                        <a href="mailto:dimas.jonathan.artiga@outlook.com" class="method-item"
+                            style="text-decoration: none; color: inherit; display: flex;">
                             <div class="method-icon"><i data-lucide="mail"></i></div>
                             <div class="method-text">
                                 <h4>Escríbeme</h4>
                                 <p>dimas.jonathan.artiga@outlook.com</p>
                             </div>
-                        </div>
+                        </a>
                         <div class="method-item">
                             <div class="method-icon"><i data-lucide="map-pin"></i></div>
                             <div class="method-text">
@@ -244,28 +268,39 @@
 
                 <div class="contact-form-wrapper">
                     <div class="contact-card-premium">
-                        <form id="contact-form">
+                        <form id="contact-form" action="https://formsubmit.co/dimas.jonathan.artiga@gmail.com"
+                            method="POST">
+
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_subject" value="¡Nuevo mensaje desde tu Portafolio!">
+
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="name">Nombre Completo</label>
-                                    <input type="text" id="name" placeholder="Ej. Juan Pérez" required>
+                                    <input type="text" id="name" name="name" placeholder="Ej. Juan Pérez" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="email">Correo Electrónico</label>
-                                    <input type="email" id="email" placeholder="juan@ejemplo.com" required>
+                                    <input type="email" id="email" name="email" placeholder="juan@ejemplo.com" required>
                                 </div>
                             </div>
+
                             <div class="form-group">
                                 <label for="subject">Asunto</label>
-                                <input type="text" id="subject" placeholder="¿Sobre qué quieres hablar?" required>
+                                <input type="text" id="subject" name="subject" placeholder="¿Sobre qué quieres hablar?"
+                                    required>
                             </div>
+
                             <div class="form-group">
                                 <label for="message">Mensaje</label>
-                                <textarea id="message" rows="4" placeholder="Cuéntame un poco más sobre tu necesidad..."
-                                    required></textarea>
+                                <textarea id="message" name="message" rows="4"
+                                    placeholder="Cuéntame un poco más sobre tu proyecto..." required></textarea>
                             </div>
-                            <button type="submit" class="cta-button primary full">Enviar Mensaje Directo <i
-                                    data-lucide="send" style="width: 16px; margin-left: 8px;"></i></button>
+
+                            <button type="submit" class="cta-button primary full">
+                                Enviar Mensaje Directo
+                                <i data-lucide="send" style="width: 16px; margin-left: 8px;"></i>
+                            </button>
                         </form>
                     </div>
                 </div>

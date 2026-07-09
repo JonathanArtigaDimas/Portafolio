@@ -1105,12 +1105,13 @@ img {
 }
 
 @media (max-width: 768px) {
+
     /* Desactivar cursor personalizado en móviles */
-    .custom-cursor, 
+    .custom-cursor,
     .custom-cursor-follower {
         display: none !important;
     }
-    
+
     body {
         cursor: auto !important;
     }
@@ -1328,4 +1329,9 @@ img {
     .footer-bottom-mega {
         padding-bottom: 2rem;
     }
+}
+
+/*Para que los scrolls funcionen mas suave*/
+html {
+    scroll-behavior: smooth;
 }

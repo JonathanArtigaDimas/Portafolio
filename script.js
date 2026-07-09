@@ -18,15 +18,15 @@ const themeToggle = document.getElementById('theme-toggle');
 const htmlElement = document.documentElement;
 
 // Cargar preferencia guardada o usar preferencia del sistema
-const savedTheme = localStorage.getItem('theme') || 
-                   (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+const savedTheme = localStorage.getItem('theme') ||
+    (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 
 htmlElement.setAttribute('data-theme', savedTheme);
 
 themeToggle.addEventListener('click', () => {
     const currentTheme = htmlElement.getAttribute('data-theme');
     const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
+
     htmlElement.setAttribute('data-theme', newTheme);
     localStorage.setItem('theme', newTheme);
 });
@@ -83,7 +83,7 @@ links.forEach(link => {
         follower.style.background = 'rgba(99, 102, 241, 0.1)';
         follower.style.borderColor = 'var(--accent-primary)';
     });
-    
+
     link.addEventListener('mouseleave', () => {
         follower.style.transform = follower.style.transform.replace(' scale(1.5)', '');
         follower.style.background = 'transparent';
@@ -121,7 +121,7 @@ if (contactForm) {
         e.preventDefault();
         const btn = contactForm.querySelector('button');
         const originalText = btn.textContent;
-        
+
         btn.textContent = 'Procesando...';
         btn.disabled = true;
 
@@ -129,7 +129,7 @@ if (contactForm) {
             btn.textContent = '¡Enviado con éxito!';
             btn.style.background = '#10b981'; // Color éxito
             contactForm.reset();
-            
+
             setTimeout(() => {
                 btn.textContent = originalText;
                 btn.style.background = '';
@@ -138,3 +138,37 @@ if (contactForm) {
         }, 1500);
     });
 }
+
+
+
+
+
+const formulario = document.getElementById('contact-form');
+
+formulario.addEventListener('submit', async (e) => {
+    e.preventDefault(); // Ahora sí lo usamos correctamente
+
+    // Cambiamos la URL al endpoint de AJAX de FormSubmit
+    const urlAJAX = "https://formsubmit.co/ajax/dimas.jonathan.artiga@gmail.com";
+    const formData = new FormData(formulario);
+
+    try {
+        const response = await fetch(urlAJAX, {
+            method: "POST",
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            alert("¡Mensaje enviado con éxito!");
+            formulario.reset(); // Limpia los campos del formulario
+        } else {
+            alert("Hubo un problema al procesar el envío.");
+        }
+    } catch (error) {
+        console.error("Error de red:", error);
+        alert("No se pudo conectar con el servidor de correos.");
+    }
+});
